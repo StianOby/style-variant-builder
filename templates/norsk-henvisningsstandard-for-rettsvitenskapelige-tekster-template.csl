@@ -827,6 +827,10 @@
           <else-if type="broadcast interview speech" match="any">
             <text macro="locator" prefix=", "/>
           </else-if>
+          <!-- Manuscripts end on a date, not a publisher and year as books do, so a comma keeps the locator apart from it -->
+          <else-if type="manuscript">
+            <text macro="locator" prefix=", "/>
+          </else-if>
           <else>
             <text macro="locator" prefix=" "/>
           </else>

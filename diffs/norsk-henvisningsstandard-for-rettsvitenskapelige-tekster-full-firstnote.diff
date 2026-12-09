@@ -22,7 +22,7 @@
      <updated>2026-12-09T11:30:00+00:00</updated>
      <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
    </info>
-@@ -838,12 +838,112 @@
+@@ -842,12 +842,112 @@
      <layout delimiter="; ">
        <group delimiter=" ">
          <choose>
@@ -140,7 +140,7 @@
            </else-if>
            <!-- EU acts: Statute with Pages, see the macro "eu-legislation" -->
            <else-if type="legislation" variable="page" match="all">
-@@ -929,7 +1029,19 @@
+@@ -933,7 +1033,19 @@
              <text variable="title"/>
            </else>
          </choose>
