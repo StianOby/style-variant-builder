@@ -205,16 +205,11 @@
   </macro>
   <macro name="issued">
     <choose>
-      <if type="personal_communication" variable="accessed">
-        <date variable="accessed" prefix="(" suffix=")">
-          <date-part name="year"/>
-        </date>
-      </if>
-      <else-if variable="issued">
+      <if variable="issued">
         <date prefix="(" suffix=")" variable="issued">
           <date-part name="year"/>
         </date>
-      </else-if>
+      </if>
       <!-- Continuously updated commentaries have no date, so the year they were read is used instead -->
       <else-if type="entry-encyclopedia" variable="archive accessed" match="all">
         <date prefix="(" suffix=")" variable="accessed">
@@ -702,10 +697,53 @@
       </group>
     </group>
   </macro>
+  <!-- Letters and e-mails (guide 13): who the statement comes from and the date, with the title, the kind of correspondence (Zotero "Type" on letters) and the recipient as context -->
   <macro name="personal_communication-bib">
-    <group delimiter=" ">
+    <group delimiter=", ">
       <text macro="author-full"/>
-      <text macro="issued"/>
+      <text macro="title"/>
+      <group delimiter=" ">
+        <text variable="genre" text-case="lowercase"/>
+        <names variable="recipient">
+          <label form="verb" suffix=" "/>
+          <name delimiter-precedes-last="never" and="text"/>
+        </names>
+        <text macro="issued-full-date"/>
+      </group>
+      <!-- Outside the group above, which would hide a term standing alone -->
+      <choose>
+        <if variable="issued" match="none">
+          <text term="no date" form="short"/>
+        </if>
+      </choose>
+      <text variable="archive"/>
+      <text variable="archive_location"/>
+    </group>
+    <text macro="locator-first-note"/>
+    <choose>
+      <if variable="DOI">
+        <text macro="DOI"/>
+      </if>
+      <else-if variable="URL">
+        <group prefix=", ">
+          <text variable="URL"/>
+          <text macro="accessed-date"/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+  <!-- The guide asks for the date in every reference to a letter or e-mail, so the short form gives it in full, not just the year -->
+  <macro name="personal_communication-short">
+    <group delimiter=" ">
+      <text macro="author-short"/>
+      <choose>
+        <if variable="issued">
+          <text macro="issued-full-date" prefix="(" suffix=")"/>
+        </if>
+        <else>
+          <text term="no date" form="short" prefix="(" suffix=")"/>
+        </else>
+      </choose>
     </group>
   </macro>
   <macro name="treaty-details">
@@ -828,7 +866,7 @@
             <text macro="locator" prefix=", "/>
           </else-if>
           <!-- Manuscripts end on a date, not a publisher and year as books do, so a comma keeps the locator apart from it -->
-          <else-if type="manuscript">
+          <else-if type="manuscript personal_communication" match="any">
             <text macro="locator" prefix=", "/>
           </else-if>
           <else>
@@ -915,7 +953,7 @@
             <text macro="webpage-post-bib"/>
           </else-if>
           <else-if type="personal_communication">
-            <text macro="personal_communication-bib"/>
+            <text macro="personal_communication-short"/>
           </else-if>
           <else-if type="report">
             <choose>

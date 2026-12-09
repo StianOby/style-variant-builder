@@ -22,7 +22,7 @@
      <updated>2026-12-09T11:30:00+00:00</updated>
      <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
    </info>
-@@ -842,12 +842,112 @@
+@@ -880,12 +880,112 @@
      <layout delimiter="; ">
        <group delimiter=" ">
          <choose>
@@ -140,13 +140,29 @@
            </else-if>
            <!-- EU acts: Statute with Pages, see the macro "eu-legislation" -->
            <else-if type="legislation" variable="page" match="all">
-@@ -933,7 +1033,19 @@
+@@ -953,7 +1053,14 @@
+             <text macro="webpage-post-bib"/>
+           </else-if>
+           <else-if type="personal_communication">
+-            <text macro="personal_communication-short"/>
++            <choose>
++              <if position="first">
++                <text macro="personal_communication-bib"/>
++              </if>
++              <else>
++                <text macro="personal_communication-short"/>
++              </else>
++            </choose>
+           </else-if>
+           <else-if type="report">
+             <choose>
+@@ -971,7 +1078,19 @@
              <text variable="title"/>
            </else>
          </choose>
 -        <text macro="locator"/>
 +        <choose>
-+          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog broadcast interview speech manuscript" match="any">
++          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog broadcast interview speech manuscript personal_communication" match="any">
 +            <choose>
 +              <!-- In a first note, the full reference places the locator itself (macro "locator-first-note") -->
 +              <if position="first" match="none">
