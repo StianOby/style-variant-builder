@@ -529,8 +529,8 @@
       </else-if>
     </choose>
   </macro>
-  <!-- Broadcasts without an author, such as most radio and TV, put the title in the author's place -->
-  <macro name="broadcast-short">
+  <!-- Short form for broadcasts and interviews. Those without an author, such as most radio and TV, put the title in the author's place -->
+  <macro name="author-or-title-short">
     <group delimiter=" ">
       <choose>
         <if variable="author">
@@ -542,6 +542,38 @@
       </choose>
       <text macro="issued"/>
     </group>
+  </macro>
+  <!-- Interviews (guide 11.2): the interviewee and their position, "intervjuet av" the interviewer, then the date and place. CSL has no variable for a person's position, so it is entered in Extra as "annote: …". The guide's format has no title, so it is used only when there is no interviewee -->
+  <macro name="interview-bib">
+    <group delimiter=", ">
+      <choose>
+        <if variable="author">
+          <text macro="author-full"/>
+          <text variable="annote"/>
+        </if>
+        <else>
+          <text macro="title"/>
+        </else>
+      </choose>
+      <names variable="interviewer">
+        <label form="verb" suffix=" "/>
+        <name delimiter-precedes-last="never" and="text"/>
+      </names>
+      <text macro="issued-full-date"/>
+      <text variable="publisher-place"/>
+    </group>
+    <text macro="locator-first-note"/>
+    <choose>
+      <if variable="DOI">
+        <text macro="DOI"/>
+      </if>
+      <else-if variable="URL">
+        <group prefix=", ">
+          <text variable="URL"/>
+          <text macro="retrieved-date"/>
+        </group>
+      </else-if>
+    </choose>
   </macro>
   <macro name="thesis-bib">
     <group delimiter=", ">
@@ -723,8 +755,8 @@
               </else>
             </choose>
           </else-if>
-          <!-- Broadcasts: the locator is a timestamp with label, so a comma keeps it apart from the date -->
-          <else-if type="broadcast">
+          <!-- Broadcasts and interviews: the locator is a timestamp with label, so a comma keeps it apart from the date or place -->
+          <else-if type="broadcast interview" match="any">
             <text macro="locator" prefix=", "/>
           </else-if>
           <else>
@@ -742,8 +774,8 @@
             <text macro="author-short"/>
             <text macro="issued"/>
           </if>
-          <else-if type="broadcast">
-            <text macro="broadcast-short"/>
+          <else-if type="broadcast interview" match="any">
+            <text macro="author-or-title-short"/>
           </else-if>
           <!-- EU acts: Statute with Pages, see the macro "eu-legislation" -->
           <else-if type="legislation" variable="page" match="all">
@@ -883,6 +915,9 @@
         </else-if>
         <else-if type="broadcast">
           <text macro="broadcast-bib" suffix="."/>
+        </else-if>
+        <else-if type="interview">
+          <text macro="interview-bib" suffix="."/>
         </else-if>
         <else-if type="personal_communication">
           <text macro="personal_communication-bib" suffix="."/>

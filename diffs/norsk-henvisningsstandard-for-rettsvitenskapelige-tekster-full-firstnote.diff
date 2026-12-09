@@ -22,7 +22,7 @@
      <updated>2026-11-19T21:42:55+00:00</updated>
      <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
    </info>
-@@ -738,12 +738,81 @@
+@@ -770,12 +770,91 @@
      <layout delimiter="; ">
        <group delimiter=" ">
          <choose>
@@ -40,6 +40,8 @@
 +              </else>
 +            </choose>
            </if>
+-          <else-if type="broadcast interview" match="any">
+-            <text macro="author-or-title-short"/>
 +          <else-if type="book">
 +            <choose>
 +              <if position="first">
@@ -95,26 +97,35 @@
 +              </else>
 +            </choose>
 +          </else-if>
-           <else-if type="broadcast">
--            <text macro="broadcast-short"/>
++          <else-if type="broadcast">
 +            <choose>
 +              <if position="first">
 +                <text macro="broadcast-bib"/>
 +              </if>
 +              <else>
-+                <text macro="broadcast-short"/>
++                <text macro="author-or-title-short"/>
++              </else>
++            </choose>
++          </else-if>
++          <else-if type="interview">
++            <choose>
++              <if position="first">
++                <text macro="interview-bib"/>
++              </if>
++              <else>
++                <text macro="author-or-title-short"/>
 +              </else>
 +            </choose>
            </else-if>
            <!-- EU acts: Statute with Pages, see the macro "eu-legislation" -->
            <else-if type="legislation" variable="page" match="all">
-@@ -829,7 +898,19 @@
+@@ -861,7 +940,19 @@
              <text variable="title"/>
            </else>
          </choose>
 -        <text macro="locator"/>
 +        <choose>
-+          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog broadcast" match="any">
++          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog broadcast interview" match="any">
 +            <choose>
 +              <!-- In a first note, the full reference places the locator itself (macro "locator-first-note") -->
 +              <if position="first" match="none">
