@@ -612,6 +612,37 @@
       </else-if>
     </choose>
   </macro>
+  <!-- Unpublished manuscripts. The guide has no section of their own, so they follow unpublished theses (guide 9.1.4): the author, the title, the kind of manuscript (Zotero "Type"), the institution, the place and the date, or "u.å." without one -->
+  <macro name="manuscript-bib">
+    <group delimiter=", ">
+      <text macro="author-full"/>
+      <text macro="title"/>
+      <!-- Not lowercased like a presentation's Type, as it often holds a series name, such as "CLEER Papers 2016/5" -->
+      <text variable="genre"/>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+      <choose>
+        <if variable="issued">
+          <text macro="issued-full-date"/>
+        </if>
+        <else>
+          <text term="no date" form="short"/>
+        </else>
+      </choose>
+    </group>
+    <text macro="locator-first-note"/>
+    <choose>
+      <if variable="DOI">
+        <text macro="DOI"/>
+      </if>
+      <else-if variable="URL">
+        <group prefix=", ">
+          <text variable="URL"/>
+          <text macro="accessed-date"/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
   <macro name="thesis-bib">
     <group delimiter=", ">
       <text macro="author-full"/>
@@ -807,7 +838,7 @@
     <layout delimiter="; ">
       <group delimiter=" ">
         <choose>
-          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog" match="any">
+          <if type="book thesis manuscript chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog" match="any">
             <text macro="author-short"/>
             <text macro="issued"/>
           </if>
@@ -958,6 +989,9 @@
         </else-if>
         <else-if type="speech">
           <text macro="speech-bib" suffix="."/>
+        </else-if>
+        <else-if type="manuscript">
+          <text macro="manuscript-bib" suffix="."/>
         </else-if>
         <else-if type="personal_communication">
           <text macro="personal_communication-bib" suffix="."/>

@@ -22,11 +22,11 @@
      <updated>2026-12-09T11:30:00+00:00</updated>
      <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
    </info>
-@@ -807,12 +807,101 @@
+@@ -838,12 +838,112 @@
      <layout delimiter="; ">
        <group delimiter=" ">
          <choose>
--          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog" match="any">
+-          <if type="book thesis manuscript chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog" match="any">
 -            <text macro="author-short"/>
 -            <text macro="issued"/>
 +          <if type="entry-encyclopedia" variable="archive">
@@ -126,16 +126,27 @@
 +                <text macro="author-or-title-short"/>
 +              </else>
 +            </choose>
++          </else-if>
++          <else-if type="manuscript">
++            <choose>
++              <if position="first">
++                <text macro="manuscript-bib"/>
++              </if>
++              <else>
++                <text macro="author-short"/>
++                <text macro="issued"/>
++              </else>
++            </choose>
            </else-if>
            <!-- EU acts: Statute with Pages, see the macro "eu-legislation" -->
            <else-if type="legislation" variable="page" match="all">
-@@ -898,7 +987,19 @@
+@@ -929,7 +1029,19 @@
              <text variable="title"/>
            </else>
          </choose>
 -        <text macro="locator"/>
 +        <choose>
-+          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog broadcast interview speech" match="any">
++          <if type="book thesis chapter entry-encyclopedia paper-conference article-journal article-newspaper article-magazine post-weblog broadcast interview speech manuscript" match="any">
 +            <choose>
 +              <!-- In a first note, the full reference places the locator itself (macro "locator-first-note") -->
 +              <if position="first" match="none">
