@@ -23,7 +23,7 @@
     <category citation-format="note"/>
     <category field="law"/>
     <summary>Norwegian legal citation style based on "Veiledning for henvisninger i juridiske tekster" (February 2019).</summary>
-    <updated>2026-12-09T10:09:41+00:00</updated>
+    <updated>2026-12-09T11:30:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale xml:lang="nb">
@@ -529,7 +529,7 @@
       </else-if>
     </choose>
   </macro>
-  <!-- Short form for broadcasts and interviews. Those without an author, such as most radio and TV, put the title in the author's place -->
+  <!-- Short form for broadcasts, interviews and presentations. Those without an author, such as most radio and TV, put the title in the author's place -->
   <macro name="author-or-title-short">
     <group delimiter=" ">
       <choose>
@@ -560,6 +560,43 @@
         <name delimiter-precedes-last="never" and="text"/>
       </names>
       <text macro="issued-full-date"/>
+      <text variable="publisher-place"/>
+    </group>
+    <text macro="locator-first-note"/>
+    <choose>
+      <if variable="DOI">
+        <text macro="DOI"/>
+      </if>
+      <else-if variable="URL">
+        <group prefix=", ">
+          <text variable="URL"/>
+          <text macro="retrieved-date"/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+  <!-- Presentations and lectures (guide 12.1): the speaker, the title, the kind of presentation (Zotero "Type") "på" the event (Zotero "Meeting Name") and the date, then the place -->
+  <macro name="speech-bib">
+    <group delimiter=", ">
+      <text macro="author-full"/>
+      <text macro="title"/>
+      <choose>
+        <if variable="genre">
+          <group delimiter=" ">
+            <text variable="genre" text-case="lowercase"/>
+            <group delimiter=" ">
+              <text term="at"/>
+              <text variable="event-title"/>
+            </group>
+            <text macro="issued-full-date"/>
+          </group>
+        </if>
+        <!-- Without a Type, "på" has nothing to attach to, so the event stands alone -->
+        <else>
+          <text variable="event-title"/>
+          <text macro="issued-full-date"/>
+        </else>
+      </choose>
       <text variable="publisher-place"/>
     </group>
     <text macro="locator-first-note"/>
@@ -755,8 +792,8 @@
               </else>
             </choose>
           </else-if>
-          <!-- Broadcasts and interviews: the locator is a timestamp with label, so a comma keeps it apart from the date or place -->
-          <else-if type="broadcast interview" match="any">
+          <!-- Broadcasts, interviews and presentations: the locator is a timestamp with label, so a comma keeps it apart from the date or place -->
+          <else-if type="broadcast interview speech" match="any">
             <text macro="locator" prefix=", "/>
           </else-if>
           <else>
@@ -774,7 +811,7 @@
             <text macro="author-short"/>
             <text macro="issued"/>
           </if>
-          <else-if type="broadcast interview" match="any">
+          <else-if type="broadcast interview speech" match="any">
             <text macro="author-or-title-short"/>
           </else-if>
           <!-- EU acts: Statute with Pages, see the macro "eu-legislation" -->
@@ -918,6 +955,9 @@
         </else-if>
         <else-if type="interview">
           <text macro="interview-bib" suffix="."/>
+        </else-if>
+        <else-if type="speech">
+          <text macro="speech-bib" suffix="."/>
         </else-if>
         <else-if type="personal_communication">
           <text macro="personal_communication-bib" suffix="."/>
