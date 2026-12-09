@@ -23,7 +23,7 @@
     <category citation-format="note"/>
     <category field="law"/>
     <summary>Norwegian legal citation style based on "Veiledning for henvisninger i juridiske tekster" (February 2019).</summary>
-    <updated>2026-12-09T11:30:00+00:00</updated>
+    <updated>2026-12-09T22:07:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale xml:lang="nb">
@@ -56,7 +56,7 @@
       </else-if>
       <!-- EU acts: Statute with Pages, see the macro "eu-legislation". This test must come before "legislation" even though EU acts are sorted later, because "choose" stops at the first match, so EU acts would otherwise be sorted as Norwegian legislation. -->
       <else-if type="legislation" variable="page" match="all">
-        <text value="7"/>
+        <text value="8"/>
       </else-if>
       <else-if type="legislation">
         <text value="3"/>
@@ -67,12 +67,16 @@
       <else-if type="bill">
         <text value="5"/>
       </else-if>
+      <!-- International cases, see the macro "international-case", sort after the Norwegian cases -->
+      <else-if type="legal_case" variable="annote" match="all">
+        <text value="7"/>
+      </else-if>
       <else-if type="legal_case">
         <text value="6"/>
       </else-if>
-      <!-- The apparent numbering gap here is intentional: EU acts are between legal_case and treaty, see above -->
+      <!-- The apparent numbering gap here is intentional: EU acts are between international cases and treaty, see above -->
       <else-if type="treaty">
-        <text value="8"/>
+        <text value="9"/>
       </else-if>
     </choose>
   </macro>
@@ -321,6 +325,26 @@
     </group>
     <text macro="locator-first-note"/>
     <text macro="DOI"/>
+  </macro>
+  <!-- International cases: the courts cite so differently that the whole reference is entered in Extra as "annote: …" and printed as it is. In later notes, the short title replaces it, also printed as it is, so italics are entered as "<i>". Position tests are false in the bibliography, where the reference starts with a capital letter -->
+  <macro name="international-case">
+    <choose>
+      <if position="subsequent" variable="title-short" match="all">
+        <text variable="title-short"/>
+      </if>
+      <else-if position="first subsequent" match="any">
+        <text variable="annote"/>
+      </else-if>
+      <else>
+        <text variable="annote" text-case="capitalize-first"/>
+      </else>
+    </choose>
+    <!-- A comma before the locator (guide 8.1.2). The space after it is the delimiter in "citation" -->
+    <choose>
+      <if variable="locator">
+        <text value=","/>
+      </if>
+    </choose>
   </macro>
   <macro name="nor-case">
     <choose>
@@ -1014,6 +1038,10 @@
               </else>
             </choose>
           </else-if>
+          <!-- International cases, see the macro "international-case" -->
+          <else-if type="legal_case" variable="annote" match="all">
+            <text macro="international-case"/>
+          </else-if>
           <else-if type="legal_case">
             <text macro="nor-case"/>
           </else-if>
@@ -1075,6 +1103,10 @@
             <text macro="title"/>
             <text macro="treaty-details"/>
           </group>
+        </else-if>
+        <!-- International cases, see the macro "international-case" -->
+        <else-if type="legal_case" variable="annote" match="all">
+          <text macro="international-case" suffix="."/>
         </else-if>
         <else-if type="legal_case">
           <text macro="nor-case" suffix="."/>
